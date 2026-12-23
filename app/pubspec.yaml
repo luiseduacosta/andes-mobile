@@ -1,0 +1,30 @@
+name: andes_mobile
+description: Offline research app for the ANDES-SN Congressos and CONADs corpus.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  archive: ^4.8.0
+  crypto: ^3.0.8
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  http: ^1.7.0
+  material_ui: ^1.14.0
+  path: ^1.9.1
+  path_provider: ^2.1.7
+  sqlite3: ^3.9.3
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/demo/corpus_index.sqlite

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated corpus artifacts
+data/work/*
+!data/work/.gitkeep
+data/dist/*
+!data/dist/.gitkeep
+
+# Flutter / Dart generated files
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/linux/flutter/ephemeral/
+*.iml
+.last_build_id
+app.*.map.json
+app.*.symbols
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
