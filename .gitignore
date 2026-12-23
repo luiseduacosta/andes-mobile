@@ -34,3 +34,4 @@ app.*.symbols
 *.swp
 .idea/
 .vscode/
+.qoder/
