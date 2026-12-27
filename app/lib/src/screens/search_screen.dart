@@ -132,7 +132,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ANDES-SN Acervo'),
+        title: const Text('ANDES-SN - Congressos e CONADs'),
         actions: [
           IconButton(
             tooltip: 'Gerenciar corpus',
