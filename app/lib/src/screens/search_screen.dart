@@ -132,7 +132,19 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ANDES-SN - Congressos e CONADs'),
+        leadingWidth: 60,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              'assets/logo_unidade_classista.jpg',
+              fit: BoxFit.contain,
+              semanticLabel: 'Logo Unidade Classista',
+            ),
+          ),
+        ),
+        title: const Text('UNIDADE CLASSISTA - ANDES-SN - Congressos e CONADs - MOVIMENTO UNIVERSIDADE POPULAR'),
         actions: [
           IconButton(
             tooltip: 'Gerenciar corpus',

@@ -28,3 +28,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/demo/corpus_index.sqlite
+    - assets/logo_unidade_classista.jpg
