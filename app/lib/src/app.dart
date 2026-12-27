@@ -15,7 +15,7 @@ class AndesApp extends StatelessWidget {
       brightness: Brightness.light,
     );
     return MaterialApp(
-      title: 'ANDES-SN Acervo',
+      title: 'ANDES-SN - Congressos e CONADs',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
