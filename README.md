@@ -1,8 +1,10 @@
 # ANDES-SN Mobile
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Offline-first mobile research app for the ANDES-SN Congressos and CONADs Markdown corpus.
 
-The original working CLI and corpus stay untouched at `../corpus_md/`. This repository contains the mobile data pipeline, generated corpus packages, Flutter application source, and verification tests.
+This repository contains the mobile data pipeline, generated corpus packages, Flutter application source, and verification tests. The full-text source corpus lives outside this repository; see [Contributing](#contributing) for how to point the pipeline at your own copy.
 
 ## Current status
 
@@ -56,6 +58,13 @@ make verify
 # Regenerate the small synthetic demo corpus bundled in the app
 make demo
 ```
+
+The build reads the source corpus from `../corpus_md` by default. Point it at your own copy with `CORPUS_DIR`:
+
+```bash
+make package CORPUS_DIR=/path/to/corpus_md
+```
+
 
 Generated files:
 
@@ -185,3 +194,36 @@ The app can also import a `.zip` manually from the **Corpus** tab.
 - Exported dossiers are saved under the device documents directory in `andes_dossiers/`.
 
 See [docs/architecture.md](docs/architecture.md) and [docs/mobile_package.md](docs/mobile_package.md).
+
+## Contributing
+
+Contributions are welcome — bug reports, fixes, documentation, and new features.
+
+1. Fork the repository and create a feature branch:
+
+   ```bash
+   git clone https://github.com/luiseduacosta/andes-mobile.git
+   cd andes_mobile
+   git checkout -b feature/my-change
+   ```
+
+2. Set up the toolchain and run the checks before submitting:
+
+   ```bash
+   # Python pipeline
+   make test
+
+   # Flutter app
+   cd app
+   flutter pub get
+   flutter analyze
+   flutter test
+   ```
+
+3. Commit with a clear message, push your branch, and open a pull request against `main`. Describe what changed and why, and reference any related issue.
+
+Please keep changes focused, match the existing code style, and make sure `make test`, `flutter analyze`, and `flutter test` pass.
+
+## License
+
+Released under the [MIT License](LICENSE). You are free to use, copy, modify, and redistribute this software, including modified versions, as long as the original copyright notice and license are included.
