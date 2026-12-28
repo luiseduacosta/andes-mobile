@@ -156,7 +156,7 @@ Copy it to the phone, open it in the phone’s file manager, and allow **Install
 adb install -r data/dist/andes_mobile-0.1.0-release.apk
 ```
 
-This APK is signed with the development/debug key. It installs normally for direct use, but a Play Store release requires a production signing key and Android App Bundle.
+Release builds are signed with the keystore in `app/android/key.properties` when present, or with the debug key otherwise (see [Distributing](#distributing)). It installs normally for direct use, but a Play Store release requires the Android App Bundle.
 
 ### Install the full corpus on the phone
 
@@ -194,6 +194,55 @@ The app can also import a `.zip` manually from the **Corpus** tab.
 - Exported dossiers are saved under the device documents directory in `andes_dossiers/`.
 
 See [docs/architecture.md](docs/architecture.md) and [docs/mobile_package.md](docs/mobile_package.md).
+
+## Distributing
+
+Both Android and iOS targets exist under `app/android` and `app/ios`; each needs its platform toolchain to build.
+
+### Android
+
+Release builds are signed with a keystore configured through `app/android/key.properties` (git-ignored). Without that file, release builds fall back to the debug key.
+
+Create a keystore:
+
+```bash
+keytool -genkeypair -v \
+  -keystore app/android/app/upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -alias upload
+```
+
+Then create `app/android/key.properties`:
+
+```properties
+storePassword=<your-password>
+keyPassword=<your-password>
+keyAlias=upload
+storeFile=<absolute path to upload-keystore.jks>
+```
+
+Build a signed APK (direct install) or app bundle (Google Play):
+
+```bash
+cd app
+flutter build apk --release       # app/build/app/outputs/flutter-apk/app-release.apk
+flutter build appbundle --release # .aab for the Play Console
+```
+
+Keep the keystore and `key.properties` secret and backed up — losing them means you can no longer update an app published under that key.
+
+### iOS
+
+Requires macOS with Xcode, plus an Apple Developer account for App Store or TestFlight distribution:
+
+```bash
+cd app
+flutter build ipa --release
+```
+
+### Corpus hosting
+
+The app ships with only a small demo corpus. Host the full package (`data/dist/andes_corpus_*.zip` and `andes_corpus_latest.json`) over HTTPS and point the app at it with `--dart-define=CORPUS_MANIFEST_URL=...`, or distribute the `.zip` for manual import.
 
 ## Contributing
 
